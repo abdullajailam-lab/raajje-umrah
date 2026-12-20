@@ -1,6 +1,30 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/admin",
+      "destination": "https://claude.ai/artifact/WWAK2kKSSukzBL61uA569j",
+      "permanent": false
+    },
+    {
+      "source": "/staff",
+      "destination": "https://claude.ai/artifact/WWAK2kKSSukzBL61uA569j",
+      "permanent": false
+    }
+  ],
   "headers": [
-    { "source": "/_blob/(.*)", "headers": [ { "key": "Content-Type", "value": "image/jpeg" }, { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" } ] }
+    {
+      "source": "/_blob/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "image/jpeg"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
