@@ -128,7 +128,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 nav.tabs{grid-template-columns:repeat(5,1fr)!important}
 nav.tabs button{font-size:11px!important}
 </style>
-<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="description" content="Every Maldivian Umrah group in one place. Compare packages in MVR, book your seat, and prepare with duas in Dhivehi."><meta property="og:title" content="Raajje Umrah"><meta property="og:description" content="From the islands to the Haram. Every Maldivian Umrah group in one place."><meta property="og:image" content="/og.jpg"><meta name="theme-color" content="#0d4a36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Raajje Umrah"></head>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="description" content="Every Maldivian Umrah group in one place. Compare packages in MVR, book your seat, and prepare with duas in Dhivehi."><meta property="og:title" content="Raajje Umrah"><meta property="og:description" content="From the islands to the Haram. Every Maldivian Umrah group in one place."><meta property="og:image" content="/og.jpg"><meta name="theme-color" content="#0d4a36"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Raajje Umrah"><link rel="preconnect" href="https://omqxlvfiowcqniadoxba.supabase.co"></head>
 <body>
 <style>
 #splash{position:fixed;inset:0;z-index:100;background:#000;color:#fff;display:grid;transition:opacity .9s ease,visibility .9s}
@@ -1206,6 +1206,7 @@ nav.tabs button.on{border-radius:14px!important}
 [dir=rtl] .dc2-mn p{font:400 18px/2 'RJ Thaana',sans-serif}[dir=rtl] .dc2-wh p{font:400 15.5px/1.9 'RJ Thaana',sans-serif}
 @media (prefers-color-scheme:dark){.dc2{background:#14211c;border-color:rgba(255,255,255,.08);box-shadow:none}.dc2-cp{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#d8d2c4}.dc2-ar{background:radial-gradient(120% 90% at 50% 0%,#1d4a37,#0f2e22);box-shadow:inset 0 0 0 1px rgba(241,216,154,.25),inset 0 0 0 5px #143a2b,inset 0 0 0 6px rgba(241,216,154,.25)}.dc2-a{color:#f6e2a4}.dc2-tr{color:#cdbf98}.dc2-mn p{color:#e9e4d8}.dc2-wh{background:rgba(47,143,98,.12);border-color:rgba(47,143,98,.25)}.dc2-wh small{color:#8fd1ae}.dc2-wh p{color:#c9d6cf}}
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}input,select,textarea{font-size:16px!important}
+.myst{display:inline-block;width:max-content;margin-top:4px;padding:3px 9px;border-radius:999px;font:800 11.5px Manrope,sans-serif;background:#fff1d6;color:#8a5a00}.myst.a{background:#dff3ff;color:#075985}.myst.s{background:#fdecc8;color:#7a4b00}.myst.c{background:#dcf5e6;color:#166534}.myst.x{background:#f3e3e3;color:#8b1d1d}
 </style>
 <script>
 {
@@ -1410,7 +1411,7 @@ const scoped=()=>SCOPE&&SCOPE!=='all';const inScope=gid=>!scoped()||gid===SCOPE;
 const D={cfg:{...BAKED_CFG},gr:BAKED_GR.map(g=>({...g})),pk:BAKED_PK.map(p=>({...p})),gal:[],bk:[]};
 let S={tab:'home',view:null,gid:null,grp:null,step:1,tier:'All',isl:'All',q:'',sort:'date',room:'Quad',adults:1,kids:0,lead:{name:'',phone:''},err:'',last:null,mine:[],saved:[],back:null,cat:'all',gf:'all',pq:''};
 let A={tab:'overview',edit:null,bkEdit:null,grEdit:null,q:'',f:'all',fg:'all',busy:false,cfg:null};
-const isAdmin=()=>location.hash==='#admin';
+const isAdmin=()=>location.hash==='#admin'||/^\/admin\/?$/.test(location.pathname);
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
 const toDate=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const left=g=>+g.total?Math.max(0,(+g.total||0)-(+g.booked||0)):99;
@@ -1636,7 +1637,7 @@ return head+`<div class="box"><h3>${esc(g.name)}</h3><div class="sum"><div><span
 
 function msgFor(b){const gr=GR(b.grp)||{name:b.gname2||'the group'};return `Assalaamu alaikum ${gr.name}, I would like to book Umrah.\nRef: ${b.ref}\nPackage: ${b.gname}\nDeparture: ${dLabel(b)}\n${b.room!=='—'?'Room: '+b.room+'\n':''}Travellers: ${b.adults} adult(s), ${b.kids} child(ren)\nTotal: ${money(b.total)}\nMobile: ${b.phone}\n${b.nid?'ID card: '+b.nid+'\n':''}${b.isl?'Island: '+b.isl+'\n':''}${b.email?'Email: '+b.email+'\n':''}Package code: ${b.gid}\n${TRAV[b.ref]?'\nTravellers (as in passport):\n'+TRAV[b.ref].map((t,i)=>`${i+1}. ${t.name.toUpperCase()}\n   Passport: ${t.pp} · Expiry: ${fmtD(t.exp)}\n   Nationality: ${t.nat} · DOB: ${fmtD(t.dob)} · ${t.sex}`).join('\n')+'\n\nI will send the passport photo pages in this chat.':'Lead traveller: '+b.name+'\nI will send passport details and photos in this chat.'}`}
 function done(){const b=S.mine.find(x=>x.ref===S.last);if(!b)return home();const gr=GR(b.grp)||{name:b.gname2||'the group'};
-return `<div class="ok"><div class="seal">${ic('check')}</div><h1>Almost done</h1><p style="color:var(--mute);margin:8px 0 0">Send your booking to ${esc(gr.name)} below. Your seats are confirmed once they reply.</p>
+return `<div class="ok"><div class="seal">${ic('check')}</div><h1>Almost done</h1><p style="color:var(--mute);margin:8px 0 0">${SBMODE?`Your booking was sent to ${esc(gr.name)}. They will reply on WhatsApp or Viber. Track it in My account.`:`Send your booking to ${esc(gr.name)} below. Your seats are confirmed once they reply.`}</p>
 <div class="ticket"><span style="font-size:12px;color:#9e978a">Booking reference</span><div class="ref">${esc(b.ref)}</div>
 <div class="g"><div><span>Package</span>${esc(b.gname)}</div><div><span>Group</span>${esc(gr.name)}</div><div><span>Departure</span>${dLabel(b)}</div>${b.room!=='—'?`<div><span>Room</span>${b.room}</div>`:''}<div><span>Travellers</span>${b.adults+b.kids}</div><div><span>Total</span>${money(b.total)}</div></div></div>
 <div class="box" style="margin:18px 0 0;text-align:left"><h3>1. Send your booking</h3><p class="note" style="margin:-6px 0 12px">The message already includes each traveller's passport details.</p>${contactBtns(gr,msgFor(b))}</div>
@@ -1644,11 +1645,11 @@ return `<div class="ok"><div class="seal">${ic('check')}</div><h1>Almost done</h
 <div class="box" style="margin:14px 0 0;text-align:left"><h3>3. Wait for approval, then pay</h3><div class="wsteps"><div><i>⏳</i><span><b>Received · waiting</b>${esc(gr.name)} sends you a WhatsApp or Viber message when they get your booking.</span></div><div><i>✅</i><span><b>Approved</b>A second message confirms your seats and how to pay the deposit. Please pay only after this message.</span></div></div>${payBox(gr,+b.total?b.total*.2:0)}<button class="btn ghost full" data-copy style="margin-top:12px">Copy booking details</button></div>
 <div style="display:grid;gap:10px;margin:18px 0 30px"><button class="btn dark full" data-tab="bookings">View my bookings</button><button class="btn ghost full" data-tab="home">Back to home</button></div></div>`}
 
-function bookings(){const sv=S.saved.map(G).filter(Boolean);
+function bookings(){const sv=S.saved.map(G).filter(Boolean);if(SBMODE)setTimeout(()=>sbMyStatus(),0);
 return `<div class="top"><h2 data-secret style="user-select:none;-webkit-user-select:none">My account</h2></div>
 ${PROF?`<div class="box acct"><div class="av">${esc((PROF.name||'?')[0].toUpperCase())}</div><div><small>Signed in on this phone</small><b>${esc(PROF.name)}</b><span>${esc(PROF.phone)}${PROF.island?' · '+esc(PROF.island):''}</span></div><button class="cpy" data-prof>Edit</button></div>`:`<div class="box" style="text-align:center"><h3>Create your account</h3><p class="note" style="margin:-6px 0 12px">Register once to book faster and keep your bookings together.</p><button class="btn full" data-prof>Register</button></div>`}
 <div class="sec"><h3>My bookings</h3></div>
-${S.mine.length?`<div class="stag">${S.mine.map(b=>{const g=G(b.gid)||{tier:'Premium',name:b.gname};const gr=GR(b.grp);return `<button class="bk" data-resend="${esc(b.ref)}" style="width:calc(100% - 36px);text-align:left;font:inherit">${dateBlk(b)}<div><b>${esc(b.gname)}</b><span>${esc(gr?gr.name:'')} · ${dLabel(b)}</span><span>${b.adults+b.kids} traveller${b.adults+b.kids>1?'s':''}${b.room!=='—'?' · '+b.room:''} · ${money(b.total)}</span><span class="go2">Ref ${esc(b.ref)} · open to send or view →</span></div></button>`}).join('')}</div>`:`<div class="empty"><p class="bsm" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p>You haven't booked an Umrah yet.</p><button class="btn" data-tab="packages">Browse packages</button></div>`}
+${S.mine.length?`<div class="stag">${S.mine.map(b=>{const g=G(b.gid)||{tier:'Premium',name:b.gname};const gr=GR(b.grp);return `<button class="bk" data-resend="${esc(b.ref)}" style="width:calc(100% - 36px);text-align:left;font:inherit">${dateBlk(b)}<div><b>${esc(b.gname)}</b><span>${esc(gr?gr.name:'')} · ${dLabel(b)}</span><span>${b.adults+b.kids} traveller${b.adults+b.kids>1?'s':''}${b.room!=='—'?' · '+b.room:''} · ${money(b.total)}</span>${SBMODE&&MYST[b.ref]?`<span class="myst ${MYLBL[MYST[b.ref].st]?.[1]||'w'}">${esc(MYLBL[MYST[b.ref].st]?.[0]||'Waiting for approval')}${MYST[b.ref].inv?' · '+esc(MYST[b.ref].inv):''}</span>`:''}<span class="go2">Ref ${esc(b.ref)} · open to send or view →</span></div></button>`}).join('')}</div>`:`<div class="empty"><p class="bsm" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p><p>You haven't booked an Umrah yet.</p><button class="btn" data-tab="packages">Browse packages</button></div>`}
 ${sv.length?`<div class="sec"><h3>Saved packages</h3></div><div class="pad">${sv.map(card).join('')}</div>`:''}`}
 
 function profile(){const P=PROF||{};return `<div class="top"><button class="ib" data-back aria-label="Back">${ic('back')}</button><h2>${PROF?'Edit account':'Create account'}</h2></div>
@@ -1763,15 +1764,15 @@ const ATABS=[['overview','Overview','chart'],['packages','Packages','kaaba'],['b
 const fld=(id,l,v,t='text',x='')=>`<label class="fld"><span class="lbl">${l}</span><input id="${id}" type="${t}" value="${esc(v??'')}" ${x}></label>`;
 const grSel=(id,val,all)=>`<select id="${id}" aria-label="Group">${all?'<option value="all">All groups</option>':''}${D.gr.map(g=>`<option value="${esc(g.id)}" ${g.id===val?'selected':''}>${esc(g.name)}</option>`).join('')}</select>`;
 function aHead(){const sn=scoped()?(GR(SCOPE)?.name||'Group'):SCOPE==='all'?'All groups':'';return `<header class="ahead"><div class="lg">${MARK(40)}</div><div><b>${sn?esc(sn):esc(D.cfg.name)+' · Admin'}</b><span class="live ${live?'':'off'}">${live?'Live':'Not connected'}${sn?' · Staff portal':''}</span></div>${SCOPE?`<button class="x" data-signout>Sign out</button>`:`<a href="#" data-exit>View app</a>`}</header>`}
-function aLogin(){const opts=[...(OWNER?[['all','Platform owner · all groups']]:[]),...D.gr.map(g=>[g.id,g.name])];const own=(A.lg||opts[0]?.[0])==='all';
+function aLogin(){const opts=[...(OWNER||SBMODE?[['all','Platform owner · all groups']]:[]),...D.gr.map(g=>[g.id,g.name])];const own=(A.lg||opts[0]?.[0])==='all';
 return `<section class="al"><svg class="pk-pat" aria-hidden="true"><rect width="100%" height="100%" fill="url(#alp)"/><defs><pattern id="alp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M13 1 L17 9 L25 13 L17 17 L13 25 L9 17 L1 13 L9 9Z" fill="none" stroke="#e2c27a" stroke-width=".7"/></pattern></defs></svg><span class="al-glow"></span>
 <a class="al-back" href="#" data-exit>${ic('back')}Back to app</a>
 <div class="al-hd"><div class="al-badge">${MARK(52)}</div><small>STAFF PORTAL</small><h1>${esc(D.cfg.name||'Raajje Umrah')}</h1><p>Sign in to manage your group's packages and bookings</p></div>
 <form class="al-card" id="loginf" novalidate>
 <label class="al-f"><span>Umrah group</span><span class="al-in">${ic('groups')}<select id="lgGrp">${opts.map(([k,t])=>`<option value="${esc(k)}" ${A.lg===k?'selected':''}>${esc(t)}</option>`).join('')}</select>${ic('down')}</span></label>
-<label class="al-f" id="pinWrap" style="display:${own?'none':''}"><span>Group PIN</span><span class="al-in">${ic('shield')}<input id="lgPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></span></label>
+<label class="al-f" id="pinWrap" style="display:${own&&!SBMODE?'none':''}"><span>${own?'Owner PIN':'Group PIN'}</span><span class="al-in">${ic('shield')}<input id="lgPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••"></span></label>
 ${A.err?`<p class="al-err">${esc(A.err)}</p>`:''}<button class="al-btn" type="submit">Sign in ${ic('arrow')}</button>
-<p class="al-note">${ic('shield')}<span>${OWNER?'You are the owner: open all groups without a PIN, and set each group\'s PIN when you edit the group.':'Ask the app owner for your group\'s PIN. You also need Editor access in Claude.'}</span></p></form>
+<p class="al-note">${ic('shield')}<span>${SBMODE?'Ask the app owner for your group\'s PIN. Wrong PINs are blocked after 8 tries.':OWNER?'You are the owner: open all groups without a PIN, and set each group\'s PIN when you edit the group.':'Ask the app owner for your group\'s PIN. You also need Editor access in Claude.'}</span></p></form>
 <p class="al-foot">Only staff of registered Umrah groups can sign in.</p></section>`}
 
 function aOverview(){const t=today(),V=D.pk.filter(p=>inScope(p.group)),BK=D.bk.filter(b=>inScope(G(b.pkg)?.group)),GRS=D.gr.filter(g=>inScope(g.id)),up=V.filter(g=>toDate(g.dep)>=t).sort((a,b)=>String(a.dep).localeCompare(b.dep)),seats=V.reduce((s,g)=>s+(+g.total||0),0),sold=V.reduce((s,g)=>s+(+g.booked||0),0),pend=BK.filter(b=>b.status==='pending').length;
@@ -1796,7 +1797,7 @@ ${fld('gName','Group name',g.name)}
 <h3 style="margin:6px 0 0">Contact</h3>
 ${fld('gWa','WhatsApp number',g.wa,'tel','placeholder="+960"')}${fld('gViber','Viber number',g.viber,'tel','placeholder="+960"')}${fld('gPhone','Phone number',g.phone,'tel','placeholder="+960"')}${fld('gAddr','Office address',g.addr,'text','placeholder="Street, island"')}${fld('gHours','Office hours',g.hours)}
 <h3 style="margin:6px 0 0">Payment</h3>${fld('gBmlName','BML account name',g.bmlName)}${fld('gBmlNo','BML account number',g.bmlNo,'text','inputmode="numeric"')}${fld('gMibName','MIB account name',g.mibName)}${fld('gMibNo','MIB account number',g.mibNo,'text','inputmode="numeric"')}${fld('gPayLink','Online payment link (https://…)',g.payLink,'url','placeholder="https://"')}<label class="tg">Accepts payment at the office<input type="checkbox" id="gPayOff" ${g.payOffice?'checked':''}></label><label class="fld"><span class="lbl">Payment note for pilgrims</span><textarea id="gPayNote">${esc(g.payNote||'')}</textarea></label>${fld('gWeb','Website (https://…)',g.web,'url','placeholder="https://"')}
-${scoped()?'':`<h3 style="margin:6px 0 0">Staff login</h3><label class="fld"><span class="lbl">Group PIN (4–8 digits, staff use it to sign in)</span><input id="gPin" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(g._new?'':(PINS[g.id]||''))}" placeholder="Not set"></label>`}
+${scoped()?'':`<h3 style="margin:6px 0 0">Staff login</h3><label class="fld"><span class="lbl">Group PIN (4–8 digits, staff use it to sign in)</span><input id="gPin" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(g._new||SBMODE?'':(PINS[g.id]||''))}" placeholder="${SBMODE?'Leave empty to keep the current PIN':'Not set'}"></label>`}
 ${scoped()?'':`<label class="tg">Show "Verified" badge<input type="checkbox" id="gVer" ${g.verified?'checked':''}></label>`}
 <label class="tg">Hide this group and its packages<input type="checkbox" id="gHidden" ${g.hidden?'checked':''}></label>
 ${A.err?`<p class="err">${esc(A.err)}</p>`:''}
@@ -1854,7 +1855,7 @@ ${b._new?'':`<button class="btn full danger" type="button" data-bdel="${esc(b.id
 function aSettings(){const c=A.cfg||D.cfg;
 return `<div class="atitle"><h2>Settings</h2></div>
 <form class="box aform" id="cf" novalidate style="margin-top:0"><h3 style="margin:0">App name</h3>${fld('cName','Name',c.name)}${fld('cTag','Tagline',c.tag)}
-<button class="btn full" type="submit" ${A.busy?'disabled':''}>${A.busy?'Saving…':'Save settings'}</button></form>
+<button class="btn full" type="submit" ${A.busy?'disabled':''}>${A.busy?'Saving…':'Save settings'}</button></form>${SBMODE&&SCOPE==='all'?`<div class="box aform"><h3 style="margin:0">Owner PIN</h3><p class="note" style="margin:-6px 0 0">The PIN for "Platform owner · all groups". Use 6 to 8 digits that only you know.</p>${fld('ownPin','New owner PIN','','password','inputmode="numeric" maxlength="8" autocomplete="new-password"')}<button class="btn ghost full" type="button" data-ownpin>Change owner PIN</button></div>`:''}
 <div class="box" style="margin-bottom:20px"><h3>Opening & home screen photos</h3><p class="note" style="margin:-6px 0 12px">Add up to 6 of your best photos of Makkah and Madinah. They play as a slow slideshow behind the opening screen. Tall photos look best.</p>
 <div class="hthumbs">${heroPh().map(id=>`<div><img src="/_blob/${id}" alt="Home screen photo"><button class="del" data-hdel="${id}" aria-label="Remove photo">${ic('x')}</button></div>`).join('')}${AS&&heroPh().length<6?`<label class="add">${ic('cam')}Add photos<input type="file" id="heroUp" accept="image/*" multiple style="position:absolute;inset:0;opacity:0"></label>`:''}</div></div>`}
 
@@ -2038,11 +2039,41 @@ const start=()=>{window.addEventListener('deviceorientationabsolute',on,true);wi
 try{const D0=window.DeviceOrientationEvent;if(D0&&typeof D0.requestPermission==='function'){D0.requestPermission().then(r=>{if(r==='granted')start();else{QB.msg='Compass permission was not given.';render(1)}}).catch(()=>{QB.msg='The live compass is not available here. Use North on the dial instead.';render(1)})}else if(D0)start();else{QB.msg='This device has no compass. Use North on the dial instead.';render(1)}}catch(e){QB.msg='The live compass is not available here.';render(1)}}
 function qGps(){QB.msg='Finding your location…';render(1);try{navigator.geolocation.getCurrentPosition(pos=>{QB.gps=[pos.coords.latitude,pos.coords.longitude];QB.msg='';render(1)},()=>{QB.gps=null;QB.msg='Location is not available here. Choose your island instead.';render(1)},{timeout:8000})}catch(e){QB.msg='Location is not available here. Choose your island instead.';render(1)}}
 /* ---------- live data ---------- */
-async function connect(){const use=window.claude?.use;if(!use)return;
+/* ---------- Supabase connection (used on the website; Claude uses its own database) ---------- */
+const SBC={u:'https://omqxlvfiowcqniadoxba.supabase.co',k:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9tcXhsdmZpb3djcW5pYWRveGJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3ODA2NDcsImV4cCI6MjExMzM1NjY0N30.FE6n4f_ejsMVqwxKFzBGrQDS19fhLX53uip-8gmagyg'};
+let SBMODE=false,STAFF=null;try{STAFF=JSON.parse(localStorage.getItem('rj-staff')||'null')}catch(e){}
+const saveStaff=()=>{try{STAFF?localStorage.setItem('rj-staff',JSON.stringify(STAFF)):localStorage.removeItem('rj-staff')}catch(e){}};
+const sbH=(x={})=>({apikey:SBC.k,Authorization:'Bearer '+SBC.k,'Content-Type':'application/json',...(STAFF&&STAFF.token?{'x-staff-token':STAFF.token}:{}),...x});
+async function sbReq(path,opt={}){const r=await fetch(SBC.u+path,{...opt,headers:sbH(opt.headers)});const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const m=(j&&(j.message||j.error_description||j.error))||('Error '+r.status);throw new Error(/row-level security/i.test(m)?'You can\'t change this. Sign in with the right group.':m)}return j}
+const rpc=(fn,args)=>sbReq('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(args||{})});
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,'0')).join('');
+const SUBS=new Set();let sbPoll=null;
+const sbSnap=(path,row)=>({exists:!!row,id:path.split('/').pop(),data:()=>row?row.data:undefined,metadata:{fromCache:false}});
+function sbDoc(path){const i=path.indexOf('/'),coll=path.slice(0,i),id=path.slice(i+1);return{id,
+ async get(){const r=await sbReq('/rest/v1/docs?path=eq.'+encodeURIComponent(path)+'&select=data');return sbSnap(path,r&&r[0])},
+ async set(data){await sbReq('/rest/v1/docs?on_conflict=path',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({path,coll,id,data,updated_at:new Date().toISOString()})});sbKick()},
+ async update(p){const s=await this.get();if(!s.exists)throw new Error('This item no longer exists.');await this.set({...s.data(),...p})},
+ async delete(){await sbReq('/rest/v1/docs?path=eq.'+encodeURIComponent(path),{method:'DELETE',headers:{Prefer:'return=minimal'}});sbKick()},
+ onSnapshot(cb,err){return sbSub({t:'d',path,cb,err})}}}
+const sbColl=c=>({doc:id=>sbDoc(c+'/'+(id||newId())),async add(data){const d=sbDoc(c+'/'+newId());await d.set(data);return d},onSnapshot(cb,err){return sbSub({t:'c',c,cb,err})}});
+function sbSub(s){SUBS.add(s);sbRun(s);if(!sbPoll){sbPoll=setInterval(()=>{if(!document.hidden)SUBS.forEach(sbRun)},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)SUBS.forEach(sbRun)})}return()=>SUBS.delete(s)}
+async function sbRun(s){try{if(s.t==='d'){const r=await sbReq('/rest/v1/docs?path=eq.'+encodeURIComponent(s.path)+'&select=data,updated_at');const sig=JSON.stringify(r);if(sig===s.sig)return;s.sig=sig;s.cb(sbSnap(s.path,r&&r[0]))}else{const r=await sbReq('/rest/v1/docs?coll=eq.'+s.c+'&select=id,data,updated_at&limit=5000')||[];const sig=r.map(x=>x.id+x.updated_at).join();if(sig===s.sig)return;s.sig=sig;s.cb({empty:!r.length,docs:r.map(x=>({id:x.id,exists:true,data:()=>x.data})),metadata:{fromCache:false}})}}catch(e){s.err&&s.err(e)}}
+const sbKick=()=>setTimeout(()=>SUBS.forEach(s=>{s.sig=null;sbRun(s)}),200);
+const SBDB={doc:sbDoc,collection:sbColl};
+const SBAS={async upload(f){const id=(newId()+newId()).slice(0,32);const r=await fetch(SBC.u+'/storage/v1/object/uploads/'+id,{method:'POST',headers:{apikey:SBC.k,Authorization:'Bearer '+SBC.k,'Content-Type':f.type||'application/octet-stream','x-upsert':'false'},body:f});if(!r.ok){let m='Upload failed';try{m=(await r.json()).message||m}catch(e){}throw new Error(m)}return{id,url:'/_blob/'+id}}};
+let BKSUB=null;
+function sbStartBookings(){if(BKSUB)BKSUB();BKSUB=DB.collection('bookings').onSnapshot(q=>{D.bk=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));render('data')},()=>{})}
+async function sbWho(){if(!STAFF||!STAFF.token){SCOPE=null;return}try{const w=await rpc('whoami');if(w&&w.scope){SCOPE=w.scope;OWNER=w.scope==='all'}else{STAFF=null;saveStaff();SCOPE=null;OWNER=false}}catch(e){}}
+/* customers: live status of their own bookings */
+let MYST={},MYAT=0;
+async function sbMyStatus(force){if(!SBMODE||!S.mine.length)return;if(!force&&Date.now()-MYAT<30000)return;MYAT=Date.now();const by={};S.mine.forEach(b=>{const ph=b.phone||'';(by[ph]=by[ph]||[]).push(b.ref)});try{let ch=false;for(const ph in by){const r=await rpc('my_bookings',{p_refs:by[ph],p_phone:ph})||[];r.forEach(x=>{const o=JSON.stringify(MYST[x.ref]),n={st:x.status,inv:x.inv,paid:+x.paid||0,total:+x.total||0};if(o!==JSON.stringify(n)){MYST[x.ref]=n;ch=true}})}if(ch)render('data')}catch(e){}}
+const MYLBL={pending:['Waiting for approval','w'],confirmed:['Approved · please pay','a'],slip:['Slip received · checking','s'],paid:['Confirmed','c'],cancelled:['Cancelled','x']};
+async function sbSubmit(b){if(!SBMODE)return;try{const id=await rpc('submit_booking',{p:{pkg:b.gid,ref:b.ref,name:b.name,phone:b.phone,email:b.email||'',nid:b.nid||'',isl:b.isl||'',adults:b.adults,kids:b.kids,room:b.room==='—'?'Quad':b.room,total:b.total,trav:(TRAV[b.ref]||[]).map(t=>({name:t.name||''}))}});const m=S.mine.find(x=>x.ref===b.ref);if(m){m.sent=1;saveLocal()}MYAT=0;sbMyStatus(true);toast('Booking sent to '+(b.gname2||'the group'))}catch(er){toast('Couldn\'t send the booking online: '+er.message+'. Use WhatsApp or Viber below.')}}
+async function connect(){const use=window.claude?.use;if(!use){if(!window.fetch||location.protocol==='file:')return;SBMODE=true;DB=SBDB;AS=SBAS;CAN=true;await sbWho()}else{
 try{const u=await use('user');CAN=!!(await u?.canEdit());OWNER=!!(await u?.isOwner())}catch(e){}
 if(CAN){let seen=false;try{seen=sessionStorage.getItem('rj-staff-seen')==='1';sessionStorage.setItem('rj-staff-seen','1')}catch(e){}if(!seen&&!isAdmin()){location.hash='admin';try{$('#splash')?.classList.add('out')}catch(e){}}}
 try{DB=await use('db')}catch(e){DB=null}
-if(CAN){try{AS=await use('assets')}catch(e){AS=null}}
+if(CAN){try{AS=await use('assets')}catch(e){AS=null}}}
 render('data');if(!DB)return;
 const fail=()=>{loadNote='Showing saved details. Live updates can\'t be reached right now.';render('data')};
 const timer=setTimeout(()=>{if(!live)fail()},10000);
@@ -2050,8 +2081,8 @@ DB.doc('site/config').onSnapshot(s=>{const before=heroPh().join();if(s.exists)D.
 DB.collection('groups').onSnapshot(q=>{if(q.metadata.fromCache&&q.empty)return;D.gr=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));render('data')},()=>{});
 DB.collection('packages').onSnapshot(q=>{if(q.metadata.fromCache&&q.empty)return;clearTimeout(timer);live=!q.metadata.fromCache||live;loadNote='';D.pk=q.docs.map(d=>({...d.data(),id:d.id}));render('data')},()=>{clearTimeout(timer);fail()});
 DB.collection('gallery').onSnapshot(q=>{D.gal=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.at||0)-(b.at||0));render('data')},()=>{});
-if(CAN)DB.doc('secure/pins').onSnapshot(s=>{PINS=s.exists?{...s.data()}:{};render('data')},()=>{});
-if(CAN)DB.collection('bookings').onSnapshot(q=>{D.bk=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));render('data')},()=>{})}
+if(CAN&&!SBMODE)DB.doc('secure/pins').onSnapshot(s=>{PINS=s.exists?{...s.data()}:{};render('data')},()=>{});
+if(SBMODE){if(STAFF)sbStartBookings();sbMyStatus(true)}else if(CAN)DB.collection('bookings').onSnapshot(q=>{D.bk=q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(b.at||0)-(a.at||0));render('data')},()=>{})}
 const shrinkBlob=(f,max=2200)=>new Promise(r=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>r(b),'image/jpeg',.86)};im.onerror=()=>r(f);im.src=u});
 async function upload(f,max){if(!AS)throw new Error('no assets');const b=await shrinkBlob(f,max);const r=await AS.upload(b);return r.id}
 const cnt=b=>b&&b.status!=='cancelled'?(+b.adults||0)+(+b.kids||0):0;
@@ -2085,10 +2116,11 @@ if(d.dcopy&&DUA[d.dcopy]){const x=DUA[d.dcopy],t=[x.ar,x.tr,'',x[GL],'',GT[GL].w
 if(d.cundo){CNT[d.cundo]=Math.max(0,(CNT[d.cundo]||0)-1);saveCnt();ucRefresh();return}
 if(d.ctab){CTAB=d.ctab;try{localStorage.setItem('rj-ctab',CTAB)}catch(e){}ucRefresh();return}
 
-if(d.exit!==undefined){e.preventDefault();history.replaceState(null,'',location.pathname+location.search);A.edit=A.bkEdit=A.grEdit=null;render();return}
+if(d.exit!==undefined){e.preventDefault();history.replaceState(null,'',(/^\/admin/.test(location.pathname)?'/':location.pathname)+location.search);A.edit=A.bkEdit=A.grEdit=null;render();return}
 if(d.admin!==undefined){location.hash='admin';return}
 /* admin */
-if(d.signout!==undefined){SCOPE=null;try{sessionStorage.removeItem('rj-scope')}catch(e){}A={...A,tab:'overview',edit:null,bkEdit:null,grEdit:null,fg:'all',err:''};render();return}
+if(d.ownpin!==undefined){const np=v('ownPin');if(!/^[0-9]{6,8}$/.test(np)){toast('Use 6 to 8 digits');return}try{await rpc('set_group_pin',{p_group:'all',p_pin:np});toast('Owner PIN changed');const f=$('#ownPin');if(f)f.value=''}catch(er){toast(er.message)}return}
+if(d.signout!==undefined){if(SBMODE){try{rpc('staff_logout')}catch(e){}if(BKSUB){BKSUB();BKSUB=null}STAFF=null;saveStaff();OWNER=false;D.bk=[]}SCOPE=null;try{sessionStorage.removeItem('rj-scope')}catch(e){}A={...A,tab:'overview',edit:null,bkEdit:null,grEdit:null,fg:'all',err:''};render();return}
 if(d.atab){if(scoped()&&d.atab==='settings')return;A.tab=d.atab;A.edit=A.bkEdit=A.grEdit=null;A.cfg=null;A.err='';render();return}
 if(d.aback!==undefined){A.edit=A.bkEdit=A.grEdit=null;A.err='';render();return}
 if(d.gnew!==undefined){A.grEdit={_new:true,island:'Malé',hours:''};A.err='';render();return}
@@ -2144,7 +2176,7 @@ if(d.bstep!==undefined){const s=+d.bstep;if(s<1){go('detail',{back:S.back});retu
 if(S.step===2){readTrav();const ac=readAcct();if(ac)S.acct=ac;if(s===3){const g=G(S.gid),n=S.adults+S.kids;const a=S.acct&&$('#aName')?S.acct:PROF;S.err=!a?'Please create your account.':checkAcct(a)||checkTrav(g,n);if(S.err){render(1);return}PROF={...(PROF||{}),...a};saveProf();S.editProf=false;S.lead={name:S.trav[0].name,phone:PROF.phone}}}
 S.step=s;S.err='';render();return}
 if(d.confirm!==undefined){const g=G(S.gid),pp=priceOf(g,S.room);const ref='UMR-'+Math.random().toString(36).slice(2,7).toUpperCase();
-S.mine.unshift({ref,gid:g.id,grp:g.group,gname:g.name,gname2:grOf(g).name,dep:g.dep,approx:g.approx,room:g.fixed?'—':S.room,adults:S.adults,kids:S.kids,total:pp*S.adults+pp*kidF(g)*S.kids,name:S.lead.name,phone:S.lead.phone,email:(typeof PROF!=='undefined'&&PROF&&PROF.email)||'',nid:(typeof PROF!=='undefined'&&PROF&&PROF.nid)||'',isl:(typeof PROF!=='undefined'&&PROF&&PROF.island)||''});TRAV[ref]=S.trav.slice(0,S.adults+S.kids).map(t=>({...t}));S.last=ref;S.lead={name:'',phone:''};S.trav=[];saveLocal();go('done');return}
+S.mine.unshift({ref,gid:g.id,grp:g.group,gname:g.name,gname2:grOf(g).name,dep:g.dep,approx:g.approx,room:g.fixed?'—':S.room,adults:S.adults,kids:S.kids,total:pp*S.adults+pp*kidF(g)*S.kids,name:S.lead.name,phone:S.lead.phone,email:(typeof PROF!=='undefined'&&PROF&&PROF.email)||'',nid:(typeof PROF!=='undefined'&&PROF&&PROF.nid)||'',isl:(typeof PROF!=='undefined'&&PROF&&PROF.island)||''});TRAV[ref]=S.trav.slice(0,S.adults+S.kids).map(t=>({...t}));S.last=ref;const nb0=S.mine[0];S.lead={name:'',phone:''};saveLocal();sbSubmit(nb0).finally(()=>{});S.trav=[];go('done');return}
 });
 function readLead(){S.lead={name:$('#lName')?.value||'',phone:$('#lPhone')?.value||''}}
 const v=i=>($('#'+i)?.value??'').trim();
@@ -2157,21 +2189,22 @@ document.addEventListener('change',e=>syncDraft(e.target),true);
 document.addEventListener('submit',async e=>{e.preventDefault();const id=e.target.id;
 if(id==='srch'){S.isl=$('#hIsl').value;S.tier=$('#hTier').value;S.tab='packages';go(null);return}
 if(id==='pf2'){const a=readAcct();S.err=checkAcct(a);if(S.err){render(1);return}PROF=a;saveProf();toast('Account saved');go(null,{tab:'bookings'});return}
+if(id==='loginf'&&SBMODE){const gsel=v('lgGrp'),pin=v('lgPin');A.lg=gsel;if(!pin){A.err='Enter the PIN.';render(1);return}A.busy=true;try{const r=await rpc('staff_login',{p_group:gsel,p_pin:pin});if(r.error){A.err=r.error;A.busy=false;render(1);return}STAFF={token:r.token,scope:r.scope};saveStaff();SCOPE=r.scope;OWNER=!!r.owner;try{sessionStorage.setItem('rj-scope',SCOPE)}catch(e){}A.err='';A.tab='overview';A.fg=SCOPE==='all'?'all':SCOPE;sbStartBookings()}catch(er){A.err=er.message}A.busy=false;render();return}
 if(id==='loginf'){const gsel=v('lgGrp'),pin=v('lgPin');A.lg=gsel;if(gsel==='all'){if(!OWNER){A.err='Only the owner can open all groups.';render(1);return}}else{if(!PINS[gsel]){A.err=OWNER?'This group has no PIN yet. Sign in as the platform owner and set it under Groups.':'This group has no PIN yet. Ask the app owner to set one.';render(1);return}if(pin!==PINS[gsel]){A.err='That PIN is not correct.';render(1);return}}SCOPE=gsel;try{sessionStorage.setItem('rj-scope',gsel)}catch(e){}A.err='';A.tab='overview';A.fg=gsel==='all'?'all':gsel;render();return}
 if(!DB){toast('Can\'t reach the shared data right now');return}
 if(id==='tf'){const g=G(A.tp);const o={leader:v('tLead'),leaderPh:v('tLeadPh'),fOut:v('tFOut'),fBack:v('tFBack'),meet:v('tMeet'),itin:($('#tItin').value||'').split('\n').map(s=>s.trim()).filter(Boolean)};Object.assign(g,o);A.busy=true;render(1);const ok=await savePk(g.id,o);A.busy=false;if(ok)toast('Saved · pilgrims can see the trip details');render(1);return}
 if(id==='cf'){const o=readCfg();A.busy=true;render(1);try{const ref=DB.doc('site/config'),s=await ref.get();if(s.exists)await ref.update({name:o.name||DEF.name,tag:o.tag});else await ref.set({name:o.name||DEF.name,tag:o.tag,hero:[]});A.cfg=null;toast('Saved · the app is updated')}catch(er){toast(errMsg(er))}A.busy=false;render(1)}
 if(id==='gf'){const g=A.grEdit,pin=$('#gPin')?v('gPin'):null,o={...readGr(),logo:g.logo||'',cover:g.cover||''};if(pin&&!/^\d{4,8}$/.test(pin)){A.err='The PIN must be 4 to 8 digits.';A.grEdit={...g,...o};render(1);return}A.err=!o.name?'Please add the group name.':'';A.grEdit={...g,...o};if(A.err){render(1);return}
-A.busy=true;render(1);try{const ref=g._new?DB.collection('groups').doc():DB.doc('groups/'+g.id);await ref.set(o);if(pin!==null&&pin!==(PINS[ref.id]||'')){const np={...PINS};if(pin)np[ref.id]=pin;else delete np[ref.id];await DB.doc('secure/pins').set(np);PINS=np}A.grEdit=null;toast(g._new?'Group added to the app':'Saved · the app is updated')}catch(er){toast(errMsg(er))}A.busy=false;render()}
+A.busy=true;render(1);try{const ref=g._new?DB.collection('groups').doc():DB.doc('groups/'+g.id);await ref.set(o);if(pin!==null&&pin!==(PINS[ref.id]||'')){if(SBMODE){if(pin)await rpc('set_group_pin',{p_group:ref.id,p_pin:pin})}else{const np={...PINS};if(pin)np[ref.id]=pin;else delete np[ref.id];await DB.doc('secure/pins').set(np);PINS=np}}A.grEdit=null;toast(g._new?'Group added to the app':'Saved · the app is updated')}catch(er){toast(errMsg(er))}A.busy=false;render()}
 if(id==='pf'){const g=A.edit;const r=readPkg();const o={...r,price:+r.price||0,total:+r.total||0,mk:+r.mk||0,md:+r.md||0,booked:+r.booked||0,photo:g.photo||''};
 A.err=!o.group?'Please choose the Umrah group.':!o.name?'Please add a package name.':!o.dep?'Please choose a departure date or month.':'';A.edit={...g,...o};if(A.err){render(1);return}
 A.busy=true;render(1);try{const ref=g._new?DB.collection('packages').doc():DB.doc('packages/'+g.id);await ref.set(o);A.edit=null;toast(g._new?'Package added to the app':'Saved · the app is updated')}catch(er){toast(errMsg(er))}A.busy=false;render()}
-if(id==='bf'){const b=A.bkEdit;const r=readBk(),g=G(r.pkg);const ad=+r.adults||0,kd=+r.kids||0;const keep=Object.fromEntries(Object.entries(b).filter(([k])=>!['_new','id'].includes(k)));const o={...keep,...r,adults:ad,kids:kd,total:g?priceOf(g,r.room)*ad+priceOf(g,r.room)*.75*kd:0,at:b.at||Date.now()};
+if(id==='bf'){const b=A.bkEdit;const r=readBk(),g=G(r.pkg);const ad=+r.adults||0,kd=+r.kids||0;const keep=Object.fromEntries(Object.entries(b).filter(([k])=>!['_new','id'].includes(k)));const o={...keep,...r,grp:(G(r.pkg)||{}).group||keep.grp||'',adults:ad,kids:kd,total:g?priceOf(g,r.room)*ad+priceOf(g,r.room)*.75*kd:0,at:b.at||Date.now()};
 A.err=!o.pkg?'Please choose a package.':!o.name?'Please add the traveller\'s name.':!(ad+kd)?'Add at least one traveller.':'';const old=b._new?null:D.bk.find(x=>x.id===b.id);A.bkEdit={...b,...o};if(A.err){render(1);return}
 if(o.status==='paid'&&!o.inv){const t=new Date();o.inv={no:'INV-'+t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+'-'+String(o.ref||'').replace(/^UMR-/,'').slice(-5).toUpperCase(),at:Date.now()};A.bkEdit.inv=o.inv}
 A.busy=true;render(1);try{const ref=b._new?DB.collection('bookings').doc():DB.doc('bookings/'+b.id);await ref.set(o);const nid=ref.id;D.bk=[{...o,id:nid},...D.bk.filter(x=>x.id!==nid)];if(old&&old.pkg!==o.pkg){await adjust(old.pkg,-cnt(old));await adjust(o.pkg,cnt(o))}else await adjust(o.pkg,cnt(o)-cnt(old));A.bkEdit=null;toast('Booking saved · seats updated');const nb={...o,id:nid};const was=old?.status||'';if(o.status==='paid'&&was!=='paid')setTimeout(()=>msgSheet(nb,'c'),350);else if(o.status==='confirmed'&&was!=='confirmed'&&!nb.msgA)setTimeout(()=>msgSheet(nb,'a'),350);else if(!old&&o.status==='pending')setTimeout(()=>msgSheet(nb,'w'),350)}catch(er){toast(errMsg(er))}A.busy=false;render()}});
 document.addEventListener('change',async e=>{const t=e.target;
-if(t.id==='lgGrp'){A.lg=t.value;const w=$('#pinWrap');if(w)w.style.display=t.value==='all'?'none':''}
+if(t.id==='lgGrp'){A.lg=t.value;if(SBMODE){render(1)}else{const w=$('#pinWrap');if(w)w.style.display=t.value==='all'?'none':''}}
 if(t.id==='sort'){S.sort=t.value;render(1)}
 const pm=/^t(\d+)_img$/.exec(t.id||'');if(pm&&t.files[0]){readTrav();{const ac=readAcct();if(ac)S.acct=ac}const i=+pm[1];if(PPIMG[i])URL.revokeObjectURL(PPIMG[i]);PPIMG[i]=URL.createObjectURL(t.files[0]);render(1);return}
 if(t.id==='fg'){A.fg=t.value;render(1)}

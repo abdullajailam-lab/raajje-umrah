@@ -1,20 +1,18 @@
 {
   "cleanUrls": true,
-  "redirects": [
+  "rewrites": [
     {
       "source": "/admin",
-      "destination": "https://claude.ai/artifact/WWAK2kKSSukzBL61uA569j",
-      "permanent": false
+      "destination": "/index.html"
     },
     {
-      "source": "/staff",
-      "destination": "https://claude.ai/artifact/WWAK2kKSSukzBL61uA569j",
-      "permanent": false
+      "source": "/_blob/:id",
+      "destination": "https://omqxlvfiowcqniadoxba.supabase.co/storage/v1/object/public/uploads/:id"
     }
   ],
   "headers": [
     {
-      "source": "/_blob/(.*)",
+      "source": "/_blob/(012938643d0e4905ea1b6c152e927986|4cbb2e79aa68f8c94c9bfb4fc2a4fb60|085b5a962b7849d60fda78d3af569b72|eee54b82670916d5b1114b9633ea3fde|ad29f5ba199625e9d4261dbfc996beef|e33fdf587c004e616741df479d625ede)",
       "headers": [
         {
           "key": "Content-Type",
@@ -23,6 +21,19 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
         }
       ]
     }
