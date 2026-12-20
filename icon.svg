@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs>
+<linearGradient id="G" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e7b0"/><stop offset=".45" stop-color="#d4ad5a"/><stop offset=".75" stop-color="#b08732"/><stop offset="1" stop-color="#e9cf86"/></linearGradient>
+<radialGradient id="E" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#1f8a63"/><stop offset=".6" stop-color="#0f5a40"/><stop offset="1" stop-color="#083726"/></radialGradient>
+<radialGradient id="E2" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#176f50"/><stop offset="1" stop-color="#06301f"/></radialGradient>
+</defs>
+<polygon points="60.00,3.00 76.70,19.69 100.31,19.69 100.31,43.30 117.00,60.00 100.31,76.70 100.31,100.31 76.70,100.31 60.00,117.00 43.30,100.31 19.69,100.31 19.69,76.70 3.00,60.00 19.69,43.30 19.69,19.69 43.30,19.69" fill="url(#G)" stroke-linejoin="round"/>
+<polygon points="60.00,7.00 75.52,22.52 97.48,22.52 97.48,44.48 113.00,60.00 97.48,75.52 97.48,97.48 75.52,97.48 60.00,113.00 44.48,97.48 22.52,97.48 22.52,75.52 7.00,60.00 22.52,44.48 22.52,22.52 44.48,22.52" fill="url(#E)"/>
+<polygon points="60.00,11.50 74.21,25.70 94.29,25.71 94.30,45.79 108.50,60.00 94.30,74.21 94.29,94.29 74.21,94.30 60.00,108.50 45.79,94.30 25.71,94.29 25.70,74.21 11.50,60.00 25.70,45.79 25.71,25.71 45.79,25.70" fill="none" stroke="url(#G)" stroke-width=".9" opacity=".75"/>
+<circle cx="100.50" cy="60.00" r="1.05" fill="url(#G)"/><circle cx="97.42" cy="75.50" r="1.05" fill="url(#G)"/><circle cx="88.64" cy="88.64" r="1.05" fill="url(#G)"/><circle cx="75.50" cy="97.42" r="1.05" fill="url(#G)"/><circle cx="60.00" cy="100.50" r="1.05" fill="url(#G)"/><circle cx="44.50" cy="97.42" r="1.05" fill="url(#G)"/><circle cx="31.36" cy="88.64" r="1.05" fill="url(#G)"/><circle cx="22.58" cy="75.50" r="1.05" fill="url(#G)"/><circle cx="19.50" cy="60.00" r="1.05" fill="url(#G)"/><circle cx="22.58" cy="44.50" r="1.05" fill="url(#G)"/><circle cx="31.36" cy="31.36" r="1.05" fill="url(#G)"/><circle cx="44.50" cy="22.58" r="1.05" fill="url(#G)"/><circle cx="60.00" cy="19.50" r="1.05" fill="url(#G)"/><circle cx="75.50" cy="22.58" r="1.05" fill="url(#G)"/><circle cx="88.64" cy="31.36" r="1.05" fill="url(#G)"/><circle cx="97.42" cy="44.50" r="1.05" fill="url(#G)"/>
+<circle cx="60" cy="60" r="35" fill="url(#E2)" stroke="url(#G)" stroke-width="1.8"/>
+<circle cx="60" cy="60" r="32" fill="none" stroke="url(#G)" stroke-width=".6" opacity=".5"/>
+<polygon points="60.00,32.30 60.88,34.37 62.97,33.53 62.13,35.62 64.20,36.50 62.13,37.38 62.97,39.47 60.88,38.63 60.00,40.70 59.12,38.63 57.03,39.47 57.87,37.38 55.80,36.50 57.87,35.62 57.03,33.53 59.12,34.37" fill="url(#G)"/>
+<g transform="translate(60 61)">
+<path d="M-17 -8 L0 -14 L17 -8 L0 -2Z" fill="#2b2b2b"/>
+<path d="M-17 -8 L0 -2 L0 17 L-17 11Z" fill="#151515"/>
+<path d="M0 -2 L17 -8 L17 11 L0 17Z" fill="#060606"/>
+<path d="M-17 -3.5 L0 2.5 L0 5.4 L-17 -0.6Z M0 2.5 L17 -3.5 L17 -0.6 L0 5.4Z" fill="url(#G)"/>
+<path d="M6.3 15.2 L10.6 13.7 L10.6 7.4 L6.3 8.9Z" fill="url(#G)"/>
+<path d="M-17 -8 L0 -14 L17 -8 L0 -2Z" fill="none" stroke="url(#G)" stroke-width=".6" opacity=".8"/>
+</g>
+<path d="M39 82.5 q3.5 -2.4 7 0 t7 0 t7 0 t7 0 t7 0 t7 0" fill="none" stroke="url(#G)" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M44 87.5 q3 -2 6 0 t6 0 t6 0 t6 0 t6 0" fill="none" stroke="url(#G)" stroke-width="1.1" stroke-linecap="round" opacity=".65"/>
+</svg>
